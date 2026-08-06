@@ -47,3 +47,5 @@ next-env.d.ts
 /public/**/*.png
 /public/**/*.jpg
 /public/**/*.jpeg
+/source-assets/
+/site-deployment.tar.gz
