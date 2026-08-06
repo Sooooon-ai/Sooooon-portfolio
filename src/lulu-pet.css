@@ -1,0 +1,131 @@
+.lulu-pet {
+  position: fixed;
+  right: clamp(14px, 2.4vw, 42px);
+  bottom: clamp(38px, 8vh, 104px);
+  z-index: 80;
+  width: clamp(118px, 13vw, 210px);
+  pointer-events: none;
+}
+
+.lulu-pet__figure {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  isolation: isolate;
+  animation: lulu-float 4.6s ease-in-out infinite;
+}
+
+.lulu-pet__layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.lulu-pet__base {
+  filter: drop-shadow(0 12px 12px rgba(19, 24, 31, 0.18));
+}
+
+.lulu-pet__head {
+  clip-path: polygon(22% 11%, 79% 11%, 84% 27%, 80% 47%, 75% 60%, 61% 68%, 42% 69%, 26% 62%, 19% 49%, 18% 30%);
+  transform-origin: 51% 64%;
+  animation: lulu-head-sway 2.9s ease-in-out infinite;
+}
+
+.lulu-pet__foot {
+  transform-origin: 50% 83%;
+}
+
+.lulu-pet__foot--left {
+  clip-path: polygon(26% 73%, 49% 73%, 49% 96%, 26% 96%);
+  animation: lulu-left-foot 2.2s ease-in-out infinite;
+}
+
+.lulu-pet__foot--right {
+  clip-path: polygon(52% 73%, 75% 73%, 75% 96%, 52% 96%);
+  animation: lulu-right-foot 2.2s ease-in-out infinite;
+}
+
+.lulu-pet__eye,
+.lulu-pet__smile {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+.lulu-pet__eye {
+  top: 52.9%;
+  width: 15.5%;
+  height: 6.5%;
+  border-top: max(1.5px, 0.18vw) solid rgba(74, 41, 26, 0.88);
+  border-radius: 50% 50% 0 0;
+  opacity: 0;
+  transform: scaleY(0.12);
+  transform-origin: center;
+  animation: lulu-blink 5.7s linear infinite;
+}
+
+.lulu-pet__eye--left {
+  left: 34.5%;
+}
+
+.lulu-pet__eye--right {
+  left: 53%;
+  animation-delay: 0.02s;
+}
+
+.lulu-pet__smile {
+  left: 43.2%;
+  top: 60.7%;
+  width: 13.6%;
+  height: 4.2%;
+  border-bottom: max(1.5px, 0.14vw) solid rgba(194, 94, 65, 0.62);
+  border-radius: 0 0 50% 50%;
+  transform: rotate(-1deg);
+}
+
+@keyframes lulu-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes lulu-head-sway {
+  0%, 100% { transform: translateX(-1px) rotate(-2deg); }
+  50% { transform: translateX(1px) rotate(2deg); }
+}
+
+@keyframes lulu-left-foot {
+  0%, 100% { transform: rotate(3deg) translateY(1px); }
+  50% { transform: rotate(-4deg) translateY(-1px); }
+}
+
+@keyframes lulu-right-foot {
+  0%, 100% { transform: rotate(-3deg) translateY(1px); }
+  50% { transform: rotate(4deg) translateY(-1px); }
+}
+
+@keyframes lulu-blink {
+  0%, 85%, 89%, 93%, 100% { opacity: 0; transform: scaleY(0.12); }
+  87%, 91% { opacity: 1; transform: scaleY(1); }
+}
+
+@media (max-width: 640px) {
+  .lulu-pet {
+    right: 10px;
+    bottom: 18px;
+    width: clamp(88px, 26vw, 118px);
+    opacity: 0.92;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lulu-pet__figure,
+  .lulu-pet__head,
+  .lulu-pet__foot,
+  .lulu-pet__eye {
+    animation: none;
+  }
+}
