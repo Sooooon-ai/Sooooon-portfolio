@@ -2164,6 +2164,36 @@ video {
   transform: translate(-50%, calc(-50% - 4px));
 }
 
+/* 咏絮封面内已包含「观看视频」视觉按钮，让链接精准覆盖该区域。 */
+.project-detail__video-cover--baked-button img {
+  opacity: 1;
+}
+
+.project-detail__video-cover--baked-button a {
+  left: 17%;
+  top: 68.5%;
+  width: 21%;
+  min-height: 44px;
+  padding: 0;
+  color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.project-detail__video-cover--baked-button a svg {
+  opacity: 0;
+}
+
+.project-detail__video-cover--baked-button a:hover {
+  background: transparent;
+  transform: translate(-50%, -50%);
+}
+
+.project-detail__video-cover--baked-button a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
 .project-detail__embed {
   width: min(1500px, calc(100vw - 72px));
   margin: 0 auto clamp(60px, 7vw, 110px);

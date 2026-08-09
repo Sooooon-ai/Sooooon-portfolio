@@ -45,7 +45,7 @@ const projects = [
     english: "YONGSU JEWELRY BRAND",
     image: "/covers/cover-04-yongsu.webp",
     buttonTone: "white",
-    videoCover: "/covers/cover-04-yongsu.webp",
+    videoCover: "/covers/cover-04-yongsu-video.jpg",
     bilibiliUrl: "https://www.bilibili.com/video/BV138u56HErL/",
     pages: yongsuPages,
   },
@@ -342,10 +342,13 @@ function ProjectDetail({ project, onClose }) {
         )}
 
         {project.videoCover && (
-          <section className="project-detail__video-cover" aria-label={project.title + "视频入口"}>
+          <section
+            className={"project-detail__video-cover" + (project.id === "project-04" ? " project-detail__video-cover--baked-button" : "")}
+            aria-label={project.title + "视频入口"}
+          >
             <img src={project.videoCover} alt={project.title + "项目封面"} />
             <a href={project.bilibiliUrl} target="_blank" rel="noreferrer">
-              查看视频 <Arrow />
+              观看视频 <Arrow />
             </a>
           </section>
         )}
