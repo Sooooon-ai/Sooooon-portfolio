@@ -46,6 +46,7 @@ const projects = [
     image: "/covers/cover-04-yongsu.webp",
     buttonTone: "white",
     videoCover: "/covers/cover-04-yongsu-video.jpg",
+    videoCoverHasButton: true,
     bilibiliUrl: "https://www.bilibili.com/video/BV138u56HErL/",
     pages: yongsuPages,
   },
@@ -78,7 +79,8 @@ const projects = [
     english: "FESTIVE CHINA · MID-AUTUMN",
     image: "/covers/cover-05.webp",
     buttonTone: "white",
-    bilibiliEmbed: "https://player.bilibili.com/player.html?isOutside=true&aid=117062504548187&bvid=BV138u56HEq9&cid=40732723234&p=1",
+    videoCover: "/covers/cover-05-midautumn-video.jpg",
+    videoCoverHasButton: true,
     bilibiliUrl: "https://www.bilibili.com/video/BV138u56HEq9/",
     pages: midAutumnPages,
   },
@@ -343,7 +345,12 @@ function ProjectDetail({ project, onClose }) {
 
         {project.videoCover && (
           <section
-            className={"project-detail__video-cover" + (project.id === "project-04" ? " project-detail__video-cover--baked-button" : "")}
+            className={
+              "project-detail__video-cover" +
+              (project.videoCoverHasButton ? " project-detail__video-cover--baked-button" : "") +
+              (project.id === "project-04" ? " project-detail__video-cover--yongsu" : "") +
+              (project.id === "project-05" ? " project-detail__video-cover--midautumn" : "")
+            }
             aria-label={project.title + "视频入口"}
           >
             <img src={project.videoCover} alt={project.title + "项目封面"} />

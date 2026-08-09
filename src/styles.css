@@ -2170,14 +2170,24 @@ video {
 }
 
 .project-detail__video-cover--baked-button a {
-  left: 17%;
-  top: 68.5%;
-  width: 21%;
+  width: 20%;
   min-height: 44px;
   padding: 0;
   color: transparent;
   background: transparent;
   box-shadow: none;
+}
+
+.project-detail__video-cover--yongsu a {
+  left: 17%;
+  top: 68.5%;
+  width: 21%;
+}
+
+.project-detail__video-cover--midautumn a {
+  left: 50%;
+  top: 73%;
+  width: 18%;
 }
 
 .project-detail__video-cover--baked-button a svg {
