@@ -398,6 +398,8 @@ function App() {
   const heroRef = useRef(null);
   const audioRef = useRef(null);
   const resumeMusicOnReturnRef = useRef(false);
+  const musicMutedRef = useRef(false);
+  const musicInitializedRef = useRef(false);
   const softwareSectionRef = useRef(null);
   const softwareTrackRef = useRef(null);
   const softwareAnimationRef = useRef(null);
@@ -493,11 +495,16 @@ function App() {
     const audio = audioRef.current;
     if (!audio) return undefined;
     audio.volume = 0.06;
-    audio.muted = musicMuted;
+    // 先以静音状态发起播放，兼容浏览器对自动播放的限制，再恢复低音量。
+    audio.muted = true;
 
     const playMusic = () => {
       audio.play()
-        .then(() => setMusicPlaying(true))
+        .then(() => {
+          musicInitializedRef.current = true;
+          audio.muted = musicMutedRef.current;
+          setMusicPlaying(!musicMutedRef.current);
+        })
         .catch(() => setMusicPlaying(false));
     };
 
@@ -512,15 +519,18 @@ function App() {
   }, []);
 
   useEffect(() => {
+    musicMutedRef.current = musicMuted;
     const audio = audioRef.current;
     if (!audio) return;
     audio.volume = 0.06;
-    audio.muted = musicMuted;
     try {
       window.localStorage.setItem("portfolio-bgm-muted", String(musicMuted));
     } catch {
       // Playback still works when browser storage is unavailable.
     }
+    if (!musicInitializedRef.current) return;
+
+    audio.muted = musicMuted;
     if (!musicMuted) {
       audio.play()
         .then(() => setMusicPlaying(true))
@@ -533,6 +543,7 @@ function App() {
       if (document.visibilityState !== "visible" || !resumeMusicOnReturnRef.current || musicMuted) return;
       const audio = audioRef.current;
       if (!audio) return;
+      audio.muted = false;
       audio.play()
         .then(() => {
           resumeMusicOnReturnRef.current = false;
@@ -558,6 +569,8 @@ function App() {
       audio?.pause();
       setMusicPlaying(false);
     } else {
+      musicInitializedRef.current = true;
+      if (audio) audio.muted = false;
       audio?.play()
         .then(() => setMusicPlaying(true))
         .catch(() => setMusicPlaying(false));
@@ -832,7 +845,7 @@ function App() {
 
   return (
     <>
-      <audio ref={audioRef} autoPlay loop preload="auto" aria-hidden="true">
+      <audio ref={audioRef} autoPlay defaultMuted loop preload="auto" aria-hidden="true">
         <source src="/audio/pretty-much.mp3" type="audio/mpeg" />
       </audio>
       <div className="progress" style={{ width: scrollProgress + "%" }} />
