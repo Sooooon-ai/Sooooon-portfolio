@@ -2,6 +2,7 @@
 
 # dependencies
 /node_modules
+/.pnpm-store/
 /.pnp
 .pnp.*
 .yarn/*
@@ -40,6 +41,9 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+/tmp/
+/.reasonix/
+/reasonix.toml
 
 # Keep original large video source files local; the published portfolio uses lightweight cover imagery.
 /public/video/*.mp4
@@ -47,5 +51,6 @@ next-env.d.ts
 /public/**/*.png
 /public/**/*.jpg
 /public/**/*.jpeg
+!/public/hero/contents-intro.png
 /source-assets/
 /site-deployment.tar.gz

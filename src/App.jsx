@@ -5,17 +5,16 @@ const makePages = (id, count) =>
     "/details/" + id + "/page-" + String(index + 1).padStart(2, "0") + ".webp"
   );
 
-const yongsuPages = [
-  "/details/project-04-yongsu/page-cover.webp",
-  ...Array.from({ length: 10 }, (_, index) => "/details/project-04-yongsu/page-" + String(index + 1).padStart(2, "0") + ".webp"),
-];
-const travelPurchasePages = ["/details/project-03/page-cover.webp", ...makePages("project-03", 15).slice(1)];
-const honeysucklePages = ["/details/project-01/page-cover.webp", ...makePages("project-01", 9).slice(1)];
-const midAutumnPages = ["/details/project-05/page-cover.webp", ...makePages("project-05", 5).slice(1)];
-const therapyPages = Array.from(
-  { length: 9 },
-  (_, index) => "/details/project-02-therapy-new/page-" + String(index + 1).padStart(2, "0") + ".webp",
-);
+const portfolioPdfPages = (start, end) =>
+  Array.from({ length: end - start + 1 }, (_, index) =>
+    "/details/portfolio-compressed/page-" + String(start + index).padStart(2, "0") + ".webp"
+  );
+
+const travelPurchasePages = portfolioPdfPages(4, 18);
+const honeysucklePages = portfolioPdfPages(40, 48);
+const midAutumnPages = portfolioPdfPages(49, 53);
+const therapyPages = portfolioPdfPages(19, 27);
+const yongsuPages = portfolioPdfPages(28, 39);
 
 const communityRobotProject = {
   id: "project-robot",
@@ -46,6 +45,8 @@ const projects = [
     english: "YONGSU JEWELRY BRAND",
     image: "/covers/cover-04-yongsu.webp",
     buttonTone: "white",
+    videoCover: "/covers/cover-04-yongsu.webp",
+    bilibiliUrl: "https://www.bilibili.com/video/BV138u56HErL/",
     pages: yongsuPages,
   },
   {
@@ -77,6 +78,8 @@ const projects = [
     english: "FESTIVE CHINA · MID-AUTUMN",
     image: "/covers/cover-05.webp",
     buttonTone: "white",
+    bilibiliEmbed: "https://player.bilibili.com/player.html?isOutside=true&aid=117062504548187&bvid=BV138u56HEq9&cid=40732723234&p=1",
+    bilibiliUrl: "https://www.bilibili.com/video/BV138u56HEq9/",
     pages: midAutumnPages,
   },
 ];
@@ -338,6 +341,32 @@ function ProjectDetail({ project, onClose }) {
           </section>
         )}
 
+        {project.videoCover && (
+          <section className="project-detail__video-cover" aria-label={project.title + "视频入口"}>
+            <img src={project.videoCover} alt={project.title + "项目封面"} />
+            <a href={project.bilibiliUrl} target="_blank" rel="noreferrer">
+              查看视频 <Arrow />
+            </a>
+          </section>
+        )}
+
+        {project.bilibiliEmbed && (
+          <section className="project-detail__embed" aria-label="中秋项目视频播放">
+            <div className="project-detail__label">PROJECT FILM / BILIBILI</div>
+            <iframe
+              src={project.bilibiliEmbed}
+              title={project.title + "哔哩哔哩视频"}
+              scrolling="no"
+              frameBorder="0"
+              allow="autoplay; fullscreen"
+              allowFullScreen
+            />
+            <a href={project.bilibiliUrl} target="_blank" rel="noreferrer">
+              观看视频 <Arrow />
+            </a>
+          </section>
+        )}
+
         <section className="project-detail__pages" aria-label="作品集详细页面">
           {project.pages.map((page, index) => (
             <figure key={page}>
@@ -387,8 +416,14 @@ function App() {
   const [moonPlaying, setMoonPlaying] = useState(false);
   const [softwareProgress, setSoftwareProgress] = useState(0);
   const [otherProgress, setOtherProgress] = useState(0);
+  const [showHeroIntro, setShowHeroIntro] = useState(true);
   const otherSectionRef = useRef(null);
   const otherHoveredRef = useRef(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setShowHeroIntro(false), 3000);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -791,15 +826,34 @@ function App() {
           ref={heroRef}
           onMouseMove={moveHeroLight}
         >
-          <img
-            className="hero__video"
-            src="/details/project-05/page-01.webp"
-            alt="Mid-Autumn digital scene artwork"
-          />
+          {showHeroIntro ? (
+            <img
+              className="hero__video"
+              src="/hero/contents-intro.png"
+              alt="作品集目录"
+            />
+          ) : (
+            <video
+              className="hero__video"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              poster="/hero/contents-intro.png"
+              aria-label="作品集展示视频"
+            >
+              <source src="/hero/portfolio-motion.mp4" type="video/mp4" />
+            </video>
+          )}
           <div className="hero__veil" />
           <div className="hero__light" />
           <div className="hero__content shell">
             <div className="hero__eyebrow">SUMENGJIAO / DESIGN PORTFOLIO 2026</div>
+            <a className="scroll-cue" href="#about">
+              <span>SCROLL TO EXPLORE</span>
+              <i />
+            </a>
             <div className="hero__meta" aria-label="设计方向">
               <span>产品创新</span>
               <span>品牌设计</span>
@@ -807,10 +861,6 @@ function App() {
               <span>交互设计</span>
             </div>
           </div>
-          <a className="scroll-cue" href="#about">
-            <span>SCROLL TO EXPLORE</span>
-            <i />
-          </a>
         </section>
 
         <section className="about section" id="about">
@@ -1043,5 +1093,3 @@ function App() {
 }
 
 export default App;
-
-
