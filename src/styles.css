@@ -1249,7 +1249,8 @@ video {
 }
 
 .project-cover {
-  width: min(100%, 1500px);
+  /* 以完整封面为优先：根据可视高度缩小画面，左右由黑色背景留白。 */
+  width: min(100%, 1500px, calc((100svh - 96px) * 1.4));
   background: #080808;
   border: 1px solid rgba(255, 255, 255, 0.16);
   overflow: hidden;
