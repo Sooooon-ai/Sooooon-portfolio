@@ -884,26 +884,22 @@ function App() {
           ref={heroRef}
           onMouseMove={moveHeroLight}
         >
-          {showHeroIntro ? (
-            <img
-              className="hero__video"
-              src="/hero/contents-intro.png"
-              alt="作品集目录"
-            />
-          ) : (
-            <video
-              className="hero__video"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              poster="/hero/contents-intro.png"
-              aria-label="作品集展示视频"
-            >
-              <source src="/hero/portfolio-motion.mp4" type="video/mp4" />
-            </video>
-          )}
+          <video
+            className="hero__video"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-label="作品集展示视频"
+          >
+            <source src="/hero/portfolio-motion.mp4" type="video/mp4" />
+          </video>
+          <img
+            className={`hero__intro${showHeroIntro ? "" : " hero__intro--hidden"}`}
+            src="/hero/contents-intro.png"
+            alt="作品集目录"
+          />
           <div className="hero__veil" />
           <div className="hero__light" />
           <div className="hero__content shell">
