@@ -306,7 +306,7 @@ function AnimatedText({ text, start = 0 }) {
     </>
   );
 }
-function ProjectDetail({ project, onClose }) {
+function ProjectDetail({ project, onClose, onExternalVideoOpen }) {
   return (
     <div className="project-detail" role="dialog" aria-modal="true" aria-label={(project.detailTitle || project.title) + "项目详情"}>
       <header className="project-detail__bar">
@@ -354,7 +354,7 @@ function ProjectDetail({ project, onClose }) {
             aria-label={project.title + "视频入口"}
           >
             <img src={project.videoCover} alt={project.title + "项目封面"} />
-            <a href={project.bilibiliUrl} target="_blank" rel="noreferrer">
+            <a href={project.bilibiliUrl} target="_blank" rel="noreferrer" onClick={onExternalVideoOpen}>
               观看视频 <Arrow />
             </a>
           </section>
@@ -371,7 +371,7 @@ function ProjectDetail({ project, onClose }) {
               allow="autoplay; fullscreen"
               allowFullScreen
             />
-            <a href={project.bilibiliUrl} target="_blank" rel="noreferrer">
+            <a href={project.bilibiliUrl} target="_blank" rel="noreferrer" onClick={onExternalVideoOpen}>
               观看视频 <Arrow />
             </a>
           </section>
@@ -397,6 +397,7 @@ function ProjectDetail({ project, onClose }) {
 function App() {
   const heroRef = useRef(null);
   const audioRef = useRef(null);
+  const resumeMusicOnReturnRef = useRef(false);
   const softwareSectionRef = useRef(null);
   const softwareTrackRef = useRef(null);
   const softwareAnimationRef = useRef(null);
@@ -491,7 +492,7 @@ function App() {
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return undefined;
-    audio.volume = 0.08;
+    audio.volume = 0.06;
     audio.muted = musicMuted;
 
     const playMusic = () => {
@@ -513,7 +514,7 @@ function App() {
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
-    audio.volume = 0.08;
+    audio.volume = 0.06;
     audio.muted = musicMuted;
     try {
       window.localStorage.setItem("portfolio-bgm-muted", String(musicMuted));
@@ -527,14 +528,48 @@ function App() {
     }
   }, [musicMuted]);
 
+  useEffect(() => {
+    const resumeMusic = () => {
+      if (document.visibilityState !== "visible" || !resumeMusicOnReturnRef.current || musicMuted) return;
+      const audio = audioRef.current;
+      if (!audio) return;
+      audio.play()
+        .then(() => {
+          resumeMusicOnReturnRef.current = false;
+          setMusicPlaying(true);
+        })
+        .catch(() => setMusicPlaying(false));
+    };
+
+    window.addEventListener("focus", resumeMusic);
+    document.addEventListener("visibilitychange", resumeMusic);
+    return () => {
+      window.removeEventListener("focus", resumeMusic);
+      document.removeEventListener("visibilitychange", resumeMusic);
+    };
+  }, [musicMuted]);
+
   const toggleMusic = () => {
     const nextMuted = !musicMuted;
     setMusicMuted(nextMuted);
-    if (!nextMuted) {
-      audioRef.current?.play()
+    const audio = audioRef.current;
+    if (nextMuted) {
+      resumeMusicOnReturnRef.current = false;
+      audio?.pause();
+      setMusicPlaying(false);
+    } else {
+      audio?.play()
         .then(() => setMusicPlaying(true))
         .catch(() => setMusicPlaying(false));
     }
+  };
+
+  const pauseMusicForExternalVideo = () => {
+    const audio = audioRef.current;
+    if (!audio || musicMuted) return;
+    resumeMusicOnReturnRef.current = true;
+    audio.pause();
+    setMusicPlaying(false);
   };
   const moveHeroLight = (event) => {
     const rect = heroRef.current?.getBoundingClientRect();
@@ -1096,7 +1131,11 @@ function App() {
       </footer>
 
       {activeProject && (
-        <ProjectDetail project={activeProject} onClose={closeProject} />
+        <ProjectDetail
+          project={activeProject}
+          onClose={closeProject}
+          onExternalVideoOpen={pauseMusicForExternalVideo}
+        />
       )}
     </>
   );
