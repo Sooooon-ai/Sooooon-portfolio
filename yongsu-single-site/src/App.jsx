@@ -77,9 +77,7 @@ function App() {
       </div>
       <section className="cover-stage">
         <img src="/covers/cover-04-yongsu.webp" alt="咏絮——江永女书首饰品牌系列设计" />
-        <button className="details-button" onClick={openDetails}>
-          查看详情 <span>↘</span>
-        </button>
+        <button className="cover-details-hotspot" onClick={openDetails} aria-label="查看项目详情" />
       </section>
       <div className="cover-page__footer">
         <span>咏絮 / 江永女书首饰品牌系列设计</span>
