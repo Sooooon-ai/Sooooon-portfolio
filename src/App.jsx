@@ -429,14 +429,30 @@ function App() {
   const [moonPlaying, setMoonPlaying] = useState(false);
   const [softwareProgress, setSoftwareProgress] = useState(0);
   const [otherProgress, setOtherProgress] = useState(0);
-  const [showHeroIntro, setShowHeroIntro] = useState(true);
+  const [heroIntroDelayFinished, setHeroIntroDelayFinished] = useState(false);
+  const [heroVideoReady, setHeroVideoReady] = useState(false);
+  const heroVideoRef = useRef(null);
   const otherSectionRef = useRef(null);
   const otherHoveredRef = useRef(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setShowHeroIntro(false), 3000);
+    const timer = window.setTimeout(() => setHeroIntroDelayFinished(true), 3000);
     return () => window.clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video) return undefined;
+
+    const markVideoReady = () => setHeroVideoReady(true);
+    video.poster = "/hero/contents-intro.png";
+    video.addEventListener("canplay", markVideoReady, { once: true });
+    if (video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) markVideoReady();
+
+    return () => video.removeEventListener("canplay", markVideoReady);
+  }, []);
+
+  const showHeroIntro = !heroIntroDelayFinished || !heroVideoReady;
 
   useEffect(() => {
     const onScroll = () => {
@@ -886,12 +902,15 @@ function App() {
         >
           <video
             className="hero__video"
+            ref={heroVideoRef}
             autoPlay
             muted
             loop
             playsInline
             preload="auto"
             aria-label="作品集展示视频"
+            poster="/hero/contents-intro.png"
+            onCanPlay={() => setHeroVideoReady(true)}
           >
             <source src="/hero/portfolio-motion.mp4" type="video/mp4" />
           </video>
