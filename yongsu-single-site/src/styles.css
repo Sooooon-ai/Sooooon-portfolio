@@ -9,8 +9,9 @@ button { font: inherit; cursor: pointer; }
 .cover-page__topline, .cover-page__footer { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 20px; font-size: 10px; letter-spacing: .19em; color: rgba(255,255,255,.68); text-transform: uppercase; }
 .cover-page__topline { padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.23); }
 .cover-stage { min-height: 0; position: relative; display: grid; place-items: center; }
-.cover-stage img { display: block; width: min(100%, 1460px); max-height: calc(100svh - 145px); object-fit: contain; }
-.cover-details-hotspot { position: absolute; left: 8%; top: 76%; width: 20%; height: 14%; padding: 0; border: 0; border-radius: 16px; background: transparent; }
+.cover-artwork { position: relative; width: min(100%, 1460px, calc((100svh - 145px) * 1.414)); }
+.cover-artwork img { display: block; width: 100%; height: auto; }
+.cover-details-hotspot { position: absolute; left: 8%; top: 77%; width: 20%; height: 12%; padding: 0; border: 0; border-radius: 16px; background: transparent; }
 .cover-details-hotspot:focus-visible { outline: 3px solid #55e0bd; outline-offset: 4px; }
 .back-button span { margin-left: 9px; }
 .cover-page__footer { padding-top: 12px; border-top: 1px solid rgba(255,255,255,.23); align-items: center; }
