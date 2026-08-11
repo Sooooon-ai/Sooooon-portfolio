@@ -912,7 +912,7 @@ function App() {
             poster="/hero/contents-intro.png"
             onCanPlay={() => setHeroVideoReady(true)}
           >
-            <source src="/hero/portfolio-motion.mp4" type="video/mp4" />
+            <source src="/hero/portfolio-motion-web.mp4" type="video/mp4" />
           </video>
           <img
             className={`hero__intro${showHeroIntro ? "" : " hero__intro--hidden"}`}
